@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HA-Face project page: Structured Representation Decomposition for Robust Face Recognition.">
+  <title>HA-Face | Project Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="meta" href="#top">2026 <span>|</span> PROJECT PAGE</a>
+    <a class="brand" href="#top">HA<span>-FACE</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-label="Toggle navigation"><i></i><i></i></button>
+    <nav aria-label="Primary navigation">
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#ablation">Ablation</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="chips">
+          <span>Robust Face Recognition</span>
+          <span>Structured Decomposition</span>
+          <span>Adaptive Coordination</span>
+        </div>
+        <p class="overline">local detail + global structure</p>
+        <h1><em>Structured Representation Decomposition</em> for Robust Face Recognition</h1>
+        <p class="summary">
+          HA-Face decomposes facial identity into a local discriminative component and a global structural component, then adaptively coordinates them into a unified identity embedding.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#method">Explore Method</a>
+          <a class="button" href="#results">View Results</a>
+        </div>
+        <p class="note">Author and publication links can be added after public release.</p>
+      </div>
+
+      <figure class="hero-figure paper-figure">
+        <button type="button" data-image="assets/overview.png" aria-label="Open framework overview">
+          <img src="assets/overview.png" alt="HA-Face overview: global structural and local discriminative components coordinated into identity embedding">
+          <span>Figure 1 · Open full size</span>
+        </button>
+      </figure>
+
+      <div class="stats">
+        <div><strong>97.77</strong><span>AVG on 5 benchmarks</span><small>Glint360K · R100</small></div>
+        <div><strong>96.99</strong><span>IJB-B/C AVG TAR</span><small>@ FAR = 1e-4</small></div>
+        <div><strong>99.13</strong><span>CFP-FP accuracy</span><small>large pose variation</small></div>
+        <div><strong>94.76</strong><span>CPLFW accuracy</span><small>cross-pose faces</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <header class="section-title">
+        <span>01</span>
+        <div>
+          <p class="overline">Motivation</p>
+          <h2>One identity, two kinds of evidence</h2>
+        </div>
+        <p>Conventional face recognition learns a single embedding, but robust identity inference requires both stable facial structure and fine-grained discriminative detail.</p>
+      </header>
+
+      <div class="problem-grid">
+        <article>
+          <span>Challenge A</span>
+          <h3>Inter-class similarity</h3>
+          <p>Different people may share highly similar facial configurations, making subtle local cues such as eyes, nose, and mouth details critical.</p>
+        </article>
+        <article>
+          <span>Challenge B</span>
+          <h3>Intra-class variation</h3>
+          <p>The same identity changes across pose, illumination, expression, occlusion, low resolution, and appearance conditions.</p>
+        </article>
+        <article>
+          <span>Key idea</span>
+          <h3>Structured representation</h3>
+          <p>Model identity as coordinated composition rather than a monolithic representation space.</p>
+        </article>
+      </div>
+
+      <div class="principle">
+        <p class="overline">HA-Face formulation</p>
+        <blockquote>Facial identity is represented as <code>z = φ(z<sub>l</sub>, z<sub>g</sub>)</code>, where local and global components keep distinct functional roles.</blockquote>
+      </div>
+    </section>
+
+    <section class="section method" id="method">
+      <header class="section-title">
+        <span>02</span>
+        <div>
+          <p class="overline">Framework</p>
+          <h2>Decompose, coordinate, supervise</h2>
+        </div>
+        <p>The model explicitly separates component extraction, adaptive fusion, and decomposition-aware objectives.</p>
+      </header>
+
+      <figure class="architecture paper-figure">
+        <button type="button" data-image="assets/architecture.png" aria-label="Open HA-Face architecture">
+          <img src="assets/architecture.png" alt="Structural overview of HA-Face and its workflow">
+          <span>Figure 2 · Open full size</span>
+        </button>
+        <figcaption>HA-Face uses shared features, local/global component encoders, adaptive coordination, and decomposition-aware learning.</figcaption>
+      </figure>
+
+      <div class="method-grid">
+        <article class="local">
+          <div class="label">Local branch</div>
+          <h3>Local Discriminative Component</h3>
+          <p>Channel-wise and spatial selectors amplify fine-grained identity-sensitive regions while suppressing weakly relevant responses.</p>
+          <ul>
+            <li>fine-grained details</li>
+            <li>identity-specific evidence</li>
+            <li>visually similar identities</li>
+          </ul>
+        </article>
+        <article class="global">
+          <div class="label">Global branch</div>
+          <h3>Global Structural Component</h3>
+          <p>Structural relation modeling captures long-range dependencies among facial regions, preserving identity consistency under appearance changes.</p>
+          <ul>
+            <li>facial configuration</li>
+            <li>long-range relations</li>
+            <li>pose and occlusion robustness</li>
+          </ul>
+        </article>
+        <article class="coord">
+          <div class="label">Coordination</div>
+          <h3>Sample-aware reliability</h3>
+          <p>The adaptive coordination module estimates the relative reliability of local and global cues for each sample.</p>
+          <code>z = α z<sub>l</sub> + (1 − α) z<sub>g</sub></code>
+        </article>
+        <article class="loss">
+          <div class="label">Objective</div>
+          <h3>Complementarity-preserving learning</h3>
+          <p>Local, global, and coordinated classification losses are combined with an orthogonality regularizer to reduce component redundancy.</p>
+          <code>L = L<sub>cls</sub> + λ<sub>orth</sub>L<sub>orth</sub></code>
+        </article>
+      </div>
+    </section>
+
+    <section class="section results" id="results">
+      <header class="section-title">
+        <span>03</span>
+        <div>
+          <p class="overline">Recognition benchmarks</p>
+          <h2>Consistent gains across conditions</h2>
+        </div>
+        <p>HA-Face improves standard verification, large pose/age/cross-condition benchmarks, and large-scale unconstrained 1:1 verification.</p>
+      </header>
+
+      <div class="result-cards">
+        <article><span>MS1MV2 AVG</span><strong>97.27</strong><p>Competitive or best among margin-based baselines.</p></article>
+        <article><span>Glint360K AVG</span><strong>97.77</strong><p>Best reported average across LFW, CFP-FP, AgeDB-30, CALFW, and CPLFW.</p></article>
+        <article><span>IJB-C TAR</span><strong>97.63</strong><p>1:1 verification at FAR = 1e-4 with Glint360K R100.</p></article>
+      </div>
+
+      <div class="table-block">
+        <div class="table-title">
+          <h3>Standard verification benchmarks</h3>
+          <span>accuracy (%) · ResNet100</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Method</th><th>Train</th><th>LFW</th><th>CFP-FP</th><th>AgeDB-30</th><th>CALFW</th><th>CPLFW</th><th>AVG</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ArcFace</td><td>MS1MV2</td><td>99.82</td><td>98.27</td><td>98.28</td><td>95.45</td><td>92.08</td><td>96.78</td></tr>
+              <tr><td>AdaFace</td><td>MS1MV2</td><td>99.82</td><td>98.49</td><td>98.05</td><td>96.08</td><td>93.53</td><td>97.19</td></tr>
+              <tr class="ours"><td>HA-Face</td><td>MS1MV2</td><td>99.83</td><td>98.51</td><td>98.34</td><td>96.27</td><td>93.47</td><td>97.27</td></tr>
+              <tr><td>AdaFace</td><td>Glint360K</td><td>99.83</td><td>98.73</td><td>98.55</td><td>96.29</td><td>93.91</td><td>97.46</td></tr>
+              <tr><td>RobustFace</td><td>Glint360K</td><td>99.83</td><td>99.01</td><td>98.54</td><td>96.30</td><td>94.40</td><td>97.62</td></tr>
+              <tr class="ours"><td>HA-Face</td><td>Glint360K</td><td>99.85</td><td>99.13</td><td>98.68</td><td>96.43</td><td>94.76</td><td>97.77</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="table-block compact">
+          <div class="table-title">
+            <h3>IJB-B / IJB-C</h3>
+            <span>TAR @ FAR=1e-4</span>
+          </div>
+          <table>
+            <thead><tr><th>Method</th><th>IJB-B</th><th>IJB-C</th><th>AVG</th></tr></thead>
+            <tbody>
+              <tr><td>ArcFace</td><td>94.20</td><td>95.60</td><td>94.90</td></tr>
+              <tr><td>AdaFace</td><td>94.82</td><td>96.01</td><td>95.42</td></tr>
+              <tr><td>RobustFace</td><td>94.74</td><td>95.93</td><td>95.34</td></tr>
+              <tr><td>ArcFace-Glint360K-R100</td><td>96.13</td><td>97.50</td><td>96.82</td></tr>
+              <tr class="ours"><td>HA-Face-Glint360K-R100</td><td>96.34</td><td>97.63</td><td>96.99</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="paper-figure small-figure">
+          <button type="button" data-image="assets/det-curves.png" aria-label="Open DET curves">
+            <img src="assets/det-curves.png" alt="DET curves on IJB-B and IJB-C">
+            <span>Figure 3 · Open full size</span>
+          </button>
+          <figcaption>DET curves show improved verification behavior over ArcFace across operating points.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section analysis" id="analysis">
+      <header class="section-title">
+        <span>04</span>
+        <div>
+          <p class="overline">Interpretability</p>
+          <h2>Evidence that the decomposition works</h2>
+        </div>
+        <p>The learned components are not merely redundant feature copies; they provide complementary evidence and more focused spatial attention.</p>
+      </header>
+
+      <div class="analysis-grid">
+        <figure class="paper-figure">
+          <button type="button" data-image="assets/cam.png" aria-label="Open CAM visualization">
+            <img src="assets/cam.png" alt="CAM visualizations comparing ArcFace and HA-Face">
+            <span>Figure 5 · Open full size</span>
+          </button>
+          <figcaption>CAM visualizations show that HA-Face tends to focus on more meaningful facial regions and reduce distractor responses.</figcaption>
+        </figure>
+        <div class="analysis-copy">
+          <p class="overline">Class activation mapping</p>
+          <h3>More compact identity evidence</h3>
+          <p>Across ResNet and EfficientNet backbones, HA-Face generally produces more concentrated semantic activation patterns around identity-relevant regions such as the eyes, nose, and mouth.</p>
+          <div class="rho">
+            <span>Reported class-wise compactness ρ</span>
+            <strong>higher in most shown HA-Face cases</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="analysis-grid reverse">
+        <figure class="paper-figure">
+          <button type="button" data-image="assets/complementarity.png" aria-label="Open complementarity analysis">
+            <img src="assets/complementarity.png" alt="Cosine similarity distribution between local and global representations">
+            <span>Figure 6 · Open full size</span>
+          </button>
+          <figcaption>Near-zero local/global cosine similarities indicate that the two components encode distinct identity evidence.</figcaption>
+        </figure>
+        <div class="analysis-copy">
+          <p class="overline">Representation complementarity</p>
+          <h3>Separated but coordinated</h3>
+          <p>The local and global branches are weakly aligned rather than collapsed into a single direction, supporting the claim that structured decomposition learns non-redundant identity components.</p>
+        </div>
+      </div>
+
+      <figure class="paper-figure backbone">
+        <button type="button" data-image="assets/backbone-variants.png" aria-label="Open backbone comparison">
+          <img src="assets/backbone-variants.png" alt="Comparative results between ResNet and EfficientNet backbone variants">
+          <span>Figure 4 · Open full size</span>
+        </button>
+        <figcaption>Performance gains remain consistent across ResNet depths and EfficientNet variants.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section ablation" id="ablation">
+      <header class="section-title">
+        <span>05</span>
+        <div>
+          <p class="overline">Ablation</p>
+          <h2>Every component earns its keep</h2>
+        </div>
+        <p>Ablations confirm the benefit of local/global components, sample-aware coordination, and orthogonality regularization.</p>
+      </header>
+
+      <div class="ablation-grid">
+        <div class="table-block">
+          <div class="table-title"><h3>Component contribution</h3><span>AVG over CFP-FP, AgeDB-30, CALFW</span></div>
+          <table>
+            <thead><tr><th>Method</th><th>CFP-FP</th><th>AgeDB-30</th><th>CALFW</th><th>AVG</th></tr></thead>
+            <tbody>
+              <tr><td>Baseline</td><td>98.11</td><td>96.07</td><td>98.23</td><td>97.47</td></tr>
+              <tr><td>Baseline + Local</td><td>98.22</td><td>96.10</td><td>98.36</td><td>97.56</td></tr>
+              <tr><td>Baseline + Global</td><td>98.15</td><td>96.05</td><td>98.35</td><td>97.52</td></tr>
+              <tr><td>Baseline + Local + Global</td><td>98.22</td><td>96.11</td><td>98.43</td><td>97.58</td></tr>
+              <tr class="ours"><td>Full Model</td><td>98.27</td><td>96.14</td><td>98.46</td><td>97.62</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-block">
+          <div class="table-title"><h3>Coordination strategy</h3><span>sample-aware fusion</span></div>
+          <table>
+            <thead><tr><th>Strategy</th><th>CFP-FP</th><th>AgeDB-30</th><th>CALFW</th><th>AVG</th></tr></thead>
+            <tbody>
+              <tr><td>Fixed Average</td><td>98.17</td><td>96.05</td><td>98.33</td><td>97.52</td></tr>
+              <tr><td>Fixed Weighted</td><td>98.22</td><td>96.11</td><td>98.43</td><td>97.58</td></tr>
+              <tr class="ours"><td>Adaptive Coordination</td><td>98.27</td><td>96.14</td><td>98.46</td><td>97.62</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section status">
+      <div>
+        <p class="overline">Project status</p>
+        <h2>Manuscript project page</h2>
+        <p>This page is built from the provided manuscript figures and reported results. Paper/code/dataset links should be added only when they are ready for public release.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top">HA<span>-FACE</span></a>
+    <p>Structured representation decomposition for robust face recognition.</p>
+    <p>Project page · 2026</p>
+  </footer>
+
+  <dialog class="lightbox">
+    <button class="close" type="button" aria-label="Close image">×</button>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
